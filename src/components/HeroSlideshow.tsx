@@ -56,7 +56,7 @@ export function HeroSlideshow({
       id="inicio"
       className="relative pt-16 bg-slate-950 text-white overflow-hidden"
     >
-      <div className="relative min-h-[540px] sm:min-h-[580px] lg:min-h-[650px] flex items-center">
+      <div className="relative min-h-[540px] sm:min-h-[580px] lg:min-h-[650px] flex items-end md:items-center">
         {/* Background Slideshow Layer */}
         <div
           ref={emblaRef}
@@ -94,39 +94,52 @@ export function HeroSlideshow({
           </div>
         </div>
 
-        {/* Contrast Scrim */}
+        {/* Mobile Contrast Scrim: bottom-only gradient so upper photo stays clear */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/72 to-slate-950/45 pointer-events-none"
+          className="md:hidden absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/50 via-45% to-transparent pointer-events-none"
+        />
+
+        {/* Desktop Contrast Scrims (md: intact) */}
+        <div
+          aria-hidden="true"
+          className="hidden md:block absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/72 to-slate-950/45 pointer-events-none"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-slate-950/30 pointer-events-none"
+          className="hidden md:block absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-slate-950/30 pointer-events-none"
         />
 
         {/* Foreground Fixed Content */}
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 pt-24 pb-13 sm:px-6 md:py-20 lg:px-8 lg:py-24">
           <div className="max-w-3xl">
-            <p className="text-xs sm:text-sm font-medium tracking-wide text-sky-300 mb-4">
+            <p className="hidden md:block text-xs sm:text-sm font-medium tracking-wide text-sky-300 mb-4">
               {siteConfig.hero.kicker}
             </p>
 
             <h1
               style={{ textWrap: 'balance' }}
-              className="font-display font-bold tracking-tight text-white text-[clamp(1.75rem,3.6vw,3.15rem)] leading-[1.12] mb-5"
+              className="font-display font-bold tracking-tight text-white text-[clamp(1.85rem,8.4vw,2.25rem)] leading-[1.06] mb-5 md:text-[clamp(1.75rem,3.6vw,3.15rem)] md:leading-[1.12]"
             >
-              {siteConfig.hero.title}
+              <span className="block md:hidden">
+                SOLUCIONES DE
+                <br />
+                RIEGO
+                <br />
+                PARA SU JARDÍN
+              </span>
+              <span className="hidden md:inline">{siteConfig.hero.title}</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl mb-8">
+            <p className="hidden md:block text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl mb-8">
               {siteConfig.hero.subtitle}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3.5">
+            <div className="grid grid-cols-2 gap-3 md:flex md:flex-wrap md:items-center md:gap-3.5">
               <button
                 type="button"
                 onClick={onRequestQuote}
-                className="inline-flex items-center justify-center px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-[#0284C7] hover:bg-[#0369A1] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+                className="inline-flex items-center justify-center px-2.5 py-3 sm:px-4 md:px-6 md:py-3.5 text-[13px] sm:text-sm md:text-base font-semibold text-white bg-[#0284C7] hover:bg-[#0369A1] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
               >
                 {siteConfig.hero.primaryCta}
               </button>
@@ -134,13 +147,13 @@ export function HeroSlideshow({
               <button
                 type="button"
                 onClick={onViewProjects}
-                className="inline-flex items-center justify-center px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+                className="inline-flex items-center justify-center px-2.5 py-3 sm:px-4 md:px-6 md:py-3.5 text-[13px] sm:text-sm md:text-base font-semibold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
               >
                 {siteConfig.hero.secondaryCta}
               </button>
             </div>
 
-            <p className="mt-8 text-xs sm:text-sm text-slate-300/90 border-t border-white/15 pt-4 max-w-xl">
+            <p className="hidden md:block mt-8 text-xs sm:text-sm text-slate-300/90 border-t border-white/15 pt-4 max-w-xl">
               {siteConfig.hero.trustSummary}
             </p>
           </div>
