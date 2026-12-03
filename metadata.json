@@ -1,0 +1,6 @@
+{
+  "name": "HidroServicios MRZ — Ingeniería en Riego Urbano",
+  "description": "Diseño, instalación y mantenimiento de sistemas de riego urbano automatizado para residencias, salones de eventos, corporativos, plazas comerciales y áreas verdes industriales. Más de 30 años de experiencia y facturación CFDI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
